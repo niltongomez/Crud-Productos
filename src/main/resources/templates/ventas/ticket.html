@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Recibo de Compra</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .container {
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .info {
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 6px;
+            font-size: 12px;
+        }
+
+        th {
+            background: #e5e5e5;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .totales {
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .totales td {
+            padding: 5px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>C&amp;M ESTILOS</h2>
+    <p style="text-align: center; margin: 5px 0; font-size: 14px;"><strong>RECIBO DE COMPRA</strong></p>
+    <hr style="margin: 10px 0;"/>
+
+    <div class="info">
+        <strong>N° Venta:</strong> <span th:text="${venta.id}"></span><br/>
+        <strong>Fecha:</strong> <span th:text="${#temporals.format(venta.fechaVenta,'dd/MM/yyyy HH:mm')}"></span><br/>
+        <strong>Cliente:</strong>
+        <span th:text="${venta.cliente.nombre + ' ' + venta.cliente.apellido}"></span><br/>
+        <strong>DNI:</strong> <span th:text="${venta.cliente.dni}"></span><br/>
+        <strong>Teléfono:</strong> <span th:text="${venta.cliente.telefono != null and venta.cliente.telefono != '' ? venta.cliente.telefono : 'No especificado'}"></span><br/>
+        <strong>Método de Pago:</strong> <span th:text="${venta.metodoPago}"></span>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Producto</th>
+            <th class="center">Cant.</th>
+            <th class="right">Precio</th>
+            <th class="right">Subtotal</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="d : ${venta.detalles}">
+            <td th:text="${d.producto.nombre}">Producto</td>
+            <td class="center" th:text="${d.cantidad}">1</td>
+            <td class="right" th:text="${#numbers.formatDecimal(d.precioUnitario,1,2)}">0.00</td>
+            <td class="right" th:text="${#numbers.formatDecimal(d.subtotal,1,2)}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <table class="totales">
+        <tr>
+            <td><strong>Subtotal</strong></td>
+            <td class="right">S/<span th:text="${#numbers.formatDecimal(venta.subtotal,1,2)}">0.00</span></td>
+        </tr>
+
+        <tr th:if="${venta.descuento > 0}">
+            <td><strong>Descuento</strong></td>
+            <td class="right">- S/<span th:text="${#numbers.formatDecimal(venta.descuento,1,2)}">0.00</span></td>
+        </tr>
+
+        <tr>
+            <td><strong>Total</strong></td>
+            <td class="right"><strong>S/<span th:text="${#numbers.formatDecimal(venta.total,1,2)}">0.00</span></strong></td>
+        </tr>
+    </table>
+
+    <p style="margin-top: 20px; text-align: center;">
+        <strong>¡Gracias por su compra en C&amp;M ESTILOS!</strong><br/>
+        <small>Conserve este recibo como comprobante de su compra.</small>
+    </p>
+
+</div>
+
+</body>
+</html>

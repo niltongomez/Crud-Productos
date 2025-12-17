@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${usuario.id != null ? 'Editar Usuario' : 'Nuevo Usuario'}">Formulario Usuario</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --success-green: #198754;
+            --danger-red: #dc3545;
+            --light-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            background: var(--light-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .header-bar {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 25px 30px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .header-bar h1 {
+            color: var(--primary-blue);
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.12);
+        }
+
+        .btn-save {
+            background: var(--success-green);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-save:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background: var(--danger-red);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            color: #1e40af;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .info-box {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="header-bar">
+        <h1>
+            <i class="bi bi-person-fill-gear"></i>
+            <span th:text="${usuario.id != null ? 'EDITAR USUARIO' : 'NUEVO USUARIO'}">FORMULARIO USUARIO</span>
+        </h1>
+    </div>
+
+    <div class="form-card">
+        <!-- Información de ayuda para nuevo usuario -->
+        <div th:if="${usuario.id == null}" class="alert-info">
+            <i class="bi bi-info-circle-fill"></i>
+            <strong>Creando nuevo usuario:</strong> La contraseña se guardará. Se recomienda habilitar hashing (BCrypt) en producción.
+        </div>
+
+        <!-- Información de ayuda para editar -->
+        <div th:if="${usuario.id != null}" class="alert-info">
+            <i class="bi bi-info-circle-fill"></i>
+            <strong>Editando usuario:</strong> Deje el campo contraseña vacío si no desea cambiarla.
+        </div>
+
+        <form th:action="@{/usuarios/guardar}" th:object="${usuario}" method="post">
+            <!-- ID oculto para ediciones -->
+            <input type="hidden" th:field="*{id}">
+
+            <div class="row">
+                <!-- Username -->
+                <div class="col-md-6 mb-3">
+                    <label for="username" class="form-label">
+                        <i class="bi bi-person-badge"></i> Username *
+                    </label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="username"
+                           th:field="*{username}" 
+                           required
+                           th:readonly="${usuario.id != null}">
+                    <small class="text-muted">No puede modificarse después de crear el usuario</small>
+                </div>
+
+                <!-- Password -->
+                <div class="col-md-6 mb-3">
+                    <label for="password" class="form-label">
+                        <i class="bi bi-key"></i> Contraseña <span th:if="${usuario.id == null}">*</span>
+                    </label>
+                    <input type="password" 
+                           class="form-control" 
+                           id="password"
+                           name="password"
+                           th:required="${usuario.id == null}"
+                           placeholder="Mínimo 6 caracteres">
+                    <small class="text-muted" th:if="${usuario.id != null}">
+                        Dejar vacío para mantener la contraseña actual
+                    </small>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Nombre Completo -->
+                <div class="col-md-6 mb-3">
+                    <label for="nombreCompleto" class="form-label">
+                        <i class="bi bi-person"></i> Nombre Completo *
+                    </label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="nombreCompleto"
+                           th:field="*{nombreCompleto}" 
+                           required>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">
+                        <i class="bi bi-envelope"></i> Email *
+                    </label>
+                    <input type="email" 
+                           class="form-control" 
+                           id="email"
+                           th:field="*{email}" 
+                           required>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Rol -->
+                <div class="col-md-6 mb-3">
+                    <label for="rol" class="form-label">
+                        <i class="bi bi-shield-check"></i> Rol del Usuario *
+                    </label>
+                    <select class="form-select" id="rol" th:field="*{rol}" required>
+                        <option value="">-- Seleccione un rol --</option>
+                        <option value="ROLE_ADMIN">🔵 ADMINISTRADOR (Acceso Total)</option>
+                        <option value="ROLE_VENDEDOR">🟢 VENDEDOR (Ventas y Clientes)</option>
+                        <option value="ROLE_ALMACENERO">🟣 ALMACENERO (Gestión de Stock)</option>
+                    </select>
+                    
+                    <!-- Información sobre roles -->
+                    <div class="info-box mt-2">
+                        <small>
+                            <strong>Roles disponibles:</strong><br>
+                            🔵 <strong>ADMIN:</strong> Gestiona usuarios, productos, ventas, stock<br>
+                            🟢 <strong>VENDEDOR:</strong> Gestiona ventas y clientes<br>
+                            🟣 <strong>ALMACENERO:</strong> Gestiona inventario y stock
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Estado Activo -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        <i class="bi bi-toggle-on"></i> Estado del Usuario
+                    </label>
+                    <div class="form-check form-switch" style="padding-top: 10px;">
+                        <input class="form-check-input" 
+                               type="checkbox" 
+                               id="activo"
+                               th:field="*{activo}"
+                               style="width: 50px; height: 25px;">
+                        <label class="form-check-label" for="activo" style="margin-left: 10px; font-weight: 600;">
+                            Usuario Activo
+                        </label>
+                    </div>
+                    <small class="text-muted">
+                        Los usuarios inactivos no pueden iniciar sesión
+                    </small>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <a th:href="@{/usuarios}" class="btn btn-cancel">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
+                <button type="submit" class="btn btn-save">
+                    <i class="bi bi-save"></i> Guardar Usuario
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous">
+</script>
+
+<script>
+    // Validación de contraseña (solo para nuevos usuarios)
+    const form = document.querySelector('form');
+    const passwordInput = document.getElementById('password');
+    const isEdit = [[${usuario.id != null}]];
+
+    form.addEventListener('submit', function(e) {
+        if (!isEdit && passwordInput.value.length < 6) {
+            e.preventDefault();
+            alert('La contraseña debe tener al menos 6 caracteres');
+            passwordInput.focus();
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - C&M ESTILOS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --shadow-light: 0 4px 15px rgba(0,0,0,0.1);
+            --shadow-heavy: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .cart-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .cart-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cart-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .cart-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cart-counter {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-cart-icon {
+            font-size: 6rem;
+            color: #e5e7eb;
+            margin-bottom: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .cart-item {
+            padding: 2rem;
+            border-bottom: 2px solid #f1f5f9;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cart-item:hover {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            transform: translateX(10px);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s ease;
+        }
+
+        .item-image:hover {
+            transform: scale(1.05);
+        }
+
+        .item-details h5 {
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .item-category {
+            background: var(--success-gradient);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-price {
+            color: #059669;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: white;
+            border-radius: 15px;
+            padding: 0.5rem;
+            box-shadow: var(--shadow-light);
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: none;
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .quantity-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .quantity-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .quantity-display {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            font-weight: 700;
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .btn-remove {
+            background: var(--danger-gradient);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-remove:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .cart-summary {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            padding: 2.5rem;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow-light);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+        }
+
+        .summary-total {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            border-top: 3px solid #e2e8f0;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-checkout {
+            background: var(--success-gradient);
+            color: white;
+            padding: 1.2rem 2rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-continue {
+            background: white;
+            color: #6366f1;
+            border: 2px solid #6366f1;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-continue:hover {
+            background: #6366f1;
+            color: white;
+        }
+
+        .btn-clear-cart {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            border: 2px solid #dc2626;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-clear-cart:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        .stock-warning {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .discount-badge {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .cart-header h1 {
+                font-size: 2rem;
+            }
+            
+            .item-image {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .quantity-control {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .cart-item {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Mejorada -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold fs-3" href="/tienda">
+                <i class="bi bi-shop text-primary"></i> C&M ESTILOS
+            </a>
+            <div class="d-flex gap-3 align-items-center">
+                <div class="badge bg-primary fs-6 px-3 py-2">
+                    <i class="bi bi-cart3"></i> <span id="cart-count" th:text="${items != null ? items.size() : 0}">0</span> productos
+                </div>
+                <a href="/tienda" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left"></i> Volver a la tienda
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Alerts -->
+    <div class="container">
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle"></i> <span th:text="${success}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+
+    <!-- Carrito Mejorado -->
+    <div class="cart-container">
+        <div class="cart-card">
+            <!-- Header Mejorado -->
+            <div class="cart-header">
+                <h1><i class="bi bi-cart-check-fill"></i> Mi Carrito de Compras</h1>
+                <div class="cart-counter" th:if="${items != null && items.size() > 0}">
+                    <i class="bi bi-bag-fill"></i> <span th:text="${items.size()}">0</span> productos seleccionados
+                </div>
+                <div class="cart-counter" th:if="${items == null || items.size() == 0}">
+                    <i class="bi bi-cart-x"></i> Carrito vacío
+                </div>
+            </div>
+
+            <!-- Carrito Vacío Mejorado -->
+            <div th:if="${items == null || items.size() == 0}" class="empty-cart">
+                <div class="empty-cart-icon">
+                    <i class="bi bi-cart-x"></i>
+                </div>
+                <h2>Tu carrito está vacío</h2>
+                <p class="text-muted fs-5 mb-4">Aún no has agregado productos a tu carrito</p>
+                <a href="/tienda" class="btn btn-primary btn-lg px-5 py-3">
+                    <i class="bi bi-shop"></i> Explorar productos
+                </a>
+            </div>
+
+            <!-- Items del Carrito Mejorados -->
+            <div th:if="${items != null && items.size() > 0}">
+                <div th:each="item, iterStat : ${items}" class="cart-item">
+                    <div class="row align-items-center">
+                        <!-- Imagen del Producto -->
+                        <div class="col-lg-2 col-md-3 text-center mb-3 mb-md-0">
+                            <img th:src="${item.imagen != null and item.imagen != '' ? '/uploads/productos/' + item.imagen : 'https://via.placeholder.com/120x120?text=Sin+Imagen'}" 
+                                 th:alt="${item.nombre}"
+                                 class="item-image">
+                        </div>
+
+                        <!-- Detalles del Producto -->
+                        <div class="col-lg-4 col-md-5 mb-3 mb-md-0">
+                            <div class="item-details">
+                                <div class="item-category">Categoría</div>
+                                <h5 th:text="${item.nombre}">Producto</h5>
+                                <div class="item-price">
+                                    S/ <span th:text="${#numbers.formatDecimal(item.precio, 1, 2)}">0.00</span>
+                                </div>
+                                <div th:if="${item.stockDisponible <= 5}" class="stock-warning">
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                    Solo quedan <span th:text="${item.stockDisponible}">0</span> unidades disponibles
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Control de Cantidad -->
+                        <div class="col-lg-3 col-md-4 mb-3 mb-md-0">
+                            <div class="quantity-control">
+                                <form th:action="@{/carrito/actualizar/{id}(id=${item.productoId})}" 
+                                      method="post" style="display: contents;">
+                                    <button type="submit" 
+                                            name="cantidad" 
+                                            th:value="${item.cantidad - 1}"
+                                            class="quantity-btn"
+                                            th:disabled="${item.cantidad <= 1}">
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+                                </form>
+                                
+                                <div class="quantity-display" th:text="${item.cantidad}">1</div>
+                                
+                                <form th:action="@{/carrito/actualizar/{id}(id=${item.productoId})}" 
+                                      method="post" style="display: contents;">
+                                    <button type="submit" 
+                                            name="cantidad" 
+                                            th:value="${item.cantidad + 1}"
+                                            class="quantity-btn"
+                                            th:disabled="${item.cantidad >= item.stockDisponible}">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Subtotal y Acciones -->
+                        <div class="col-lg-3 text-end">
+                            <div class="mb-3">
+                                <h4 class="item-price mb-0">
+                                    S/ <span th:text="${#numbers.formatDecimal(item.subtotal, 1, 2)}">0.00</span>
+                                </h4>
+                                <small class="text-muted">
+                                    <span th:text="${item.cantidad}">1</span> × S/ <span th:text="${#numbers.formatDecimal(item.precio, 1, 2)}">0.00</span>
+                                </small>
+                            </div>
+                            
+                            <form th:action="@{/carrito/eliminar/{id}(id=${item.productoId})}" 
+                                  method="post" 
+                                  onsubmit="return confirm('¿Estás seguro de eliminar este producto?');">
+                                <button type="submit" class="btn-remove">
+                                    <i class="bi bi-trash3"></i> Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen Mejorado del Carrito -->
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="mb-0">Resumen del Pedido</h3>
+                            <form th:action="@{/carrito/vaciar}" 
+                                  method="post" 
+                                  style="display: inline;"
+                                  onsubmit="return confirm('¿Estás seguro de vaciar todo el carrito?');">
+                                <button type="submit" class="btn-clear-cart">
+                                    <i class="bi bi-trash3"></i> Vaciar carrito
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span class="fs-5">Productos (<span th:text="${items.size()}">0</span>)</span>
+                            <span class="fs-5 fw-bold">S/ <span th:text="${#numbers.formatDecimal(total, 1, 2)}">0.00</span></span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span class="fs-5">Envío</span>
+                            <span class="fs-5 fw-bold text-success">
+                                <i class="bi bi-truck"></i> Gratis
+                            </span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span class="fs-5">Descuentos aplicados</span>
+                            <span class="fs-5 fw-bold text-success">- S/ 0.00</span>
+                        </div>
+                        
+                        <div class="summary-row summary-total">
+                            <span><i class="bi bi-cash-coin"></i> TOTAL A PAGAR</span>
+                            <span>S/ <span th:text="${#numbers.formatDecimal(total, 1, 2)}">0.00</span></span>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <a th:href="@{/ventas/checkout}" class="btn-checkout">
+                                <i class="bi bi-credit-card-2-front"></i> Proceder al Pago
+                            </a>
+                            <a href="/tienda" class="btn btn-continue">
+                                <i class="bi bi-arrow-left"></i> Seguir Comprando
+                            </a>
+                        </div>
+                        
+                        <!-- Información Adicional -->
+                        <div class="mt-4 pt-3 border-top">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <i class="bi bi-shield-check text-success fs-3"></i>
+                                    <p class="small mt-1 mb-0">Pago Seguro</p>
+                                </div>
+                                <div class="col-4">
+                                    <i class="bi bi-truck text-primary fs-3"></i>
+                                    <p class="small mt-1 mb-0">Envío Gratis</p>
+                                </div>
+                                <div class="col-4">
+                                    <i class="bi bi-arrow-return-left text-info fs-3"></i>
+                                    <p class="small mt-1 mb-0">Devoluciones</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

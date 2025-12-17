@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - C&M ESTILOS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            /* Paleta moderna con gradientes */
+            --primary-blue: #0d6efd;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-green: #198754;
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --danger-red: #dc3545;
+            --danger-gradient: linear-gradient(135deg, #ff6b6b 0%, #ffa726 100%);
+            --light-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --border-color: #dee2e6;
+            --shadow-light: 0 2px 10px rgba(0,0,0,0.08);
+            --shadow-medium: 0 4px 20px rgba(0,0,0,0.12);
+            --shadow-heavy: 0 8px 30px rgba(0,0,0,0.15);
+            --gradient-overlay: linear-gradient(45deg, rgba(13,110,253,0.1), rgba(108,117,125,0.05));
+        }
+
+        body {
+            background: var(--light-bg);
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,119,198,0.15) 0%, transparent 50%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ANIMACIONES GLOBALES */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200px 0;
+            }
+            100% {
+                background-position: calc(200px + 100%) 0;
+            }
+        }
+
+        /* NAVBAR SUPERIOR CON GRADIENTE */
+        .top-navbar {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            box-shadow: var(--shadow-medium);
+            border-bottom: 1px solid #e9ecef;
+            padding: 0.5rem 0;
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 600;
+            color: #495057 !important;
+            font-size: 0.95rem;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .navbar-nav .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-overlay);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .navbar-nav .nav-link:hover::before {
+            left: 0;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #0d6efd !important;
+            transform: translateY(-2px);
+            border-radius: 8px;
+        }
+
+        /* Dropdown mejorado */
+        .dropdown-menu {
+            border: none;
+            box-shadow: var(--shadow-heavy);
+            border-radius: 12px;
+            padding: 0.75rem 0;
+            margin-top: 0.5rem;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .dropdown-item {
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            color: #495057;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-item:hover {
+            background: var(--gradient-overlay);
+            color: #0d6efd;
+            transform: translateX(5px);
+            border-radius: 8px;
+            margin: 0 0.5rem;
+        }
+
+        .btn-cart {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+        }
+
+        .btn-cart::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-cart:hover::before {
+            left: 100%;
+        }
+
+        .btn-cart:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+            color: white;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 991.98px) {
+            .navbar-nav .nav-link {
+                padding: 0.5rem 1rem;
+            }
+            
+            .dropdown-menu {
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+        }
+
+        /* TARJETAS DE PRODUCTOS MEJORADAS */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+            border-color: rgba(13, 110, 253, 0.3);
+        }
+        
+        /* Estilos especiales para productos agotados */
+        .product-card.sold-out {
+            opacity: 0.7;
+            filter: grayscale(30%);
+        }
+        
+        .product-card.sold-out:hover {
+            transform: translateY(-6px);
+            opacity: 0.8;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-overlay);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+            filter: brightness(1.1) contrast(1.05);
+        }
+
+        .product-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(5px);
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            line-height: 1.3;
+        }
+
+        .product-card:hover .product-name {
+            color: #0d6efd;
+            transform: translateY(-2px);
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--success-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .product-price {
+            transform: scale(1.05);
+        }
+
+        .product-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+
+        /* BADGES DINÁMICOS MEJORADOS */
+        .stock-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stock-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .stock-badge:hover::before {
+            left: 100%;
+        }
+
+        .stock-disponible {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: var(--success-green);
+            box-shadow: 0 4px 15px rgba(25, 135, 84, 0.2);
+        }
+
+        .stock-bajo {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #d97706;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        .stock-agotado {
+            background: linear-gradient(135deg, #fee, #fecaca);
+            color: var(--danger-red);
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2);
+        }
+
+        /* BADGES DE OFERTA MEJORADOS */
+        .offer-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--danger-gradient);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            z-index: 10;
+            box-shadow: var(--shadow-medium);
+            transform: rotate(-5deg);
+            animation: pulse 2s infinite;
+        }
+
+        .category-badge {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .category-badge:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-light);
+        }
+
+        /* BOTONES MEJORADOS */
+        .btn-add-cart {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            width: 100%;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-add-cart::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-add-cart:hover:not(:disabled)::before {
+            left: 100%;
+        }
+
+        .btn-add-cart:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-heavy);
+            color: white;
+        }
+
+        .btn-add-cart:disabled {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* PRECIO CON DESCUENTO MEJORADO */
+        .price-original {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+        }
+
+        .price-discounted {
+            color: #dc3545;
+            font-weight: 800;
+            font-size: 2rem;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.8);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .empty-message i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .empty-message h3 {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* TÍTULO MEJORADO */
+        .page-title {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            font-weight: 500;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* RESPONSIVE MEJORAS */
+        @media (max-width: 991.98px) {
+            .product-card {
+                margin-bottom: 2rem;
+            }
+            
+            .navbar-nav .nav-link {
+                padding: 0.5rem 1rem;
+            }
+            
+            .dropdown-menu {
+                box-shadow: var(--shadow-light);
+            }
+            
+            .product-image {
+                height: 250px;
+            }
+            
+            .search-form .input-group-lg .form-control,
+            .search-form .btn {
+                height: 3rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-image {
+                height: 220px;
+            }
+            
+            .product-body {
+                padding: 1rem;
+            }
+            
+            .offer-badge {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+        }
+
+        /* ANIMACIONES PARA CARGA PROGRESIVA */
+        .col:nth-child(1) .product-card { animation-delay: 0.1s; }
+        .col:nth-child(2) .product-card { animation-delay: 0.2s; }
+        .col:nth-child(3) .product-card { animation-delay: 0.3s; }
+        .col:nth-child(4) .product-card { animation-delay: 0.4s; }
+        .col:nth-child(5) .product-card { animation-delay: 0.5s; }
+        .col:nth-child(6) .product-card { animation-delay: 0.6s; }
+        .col:nth-child(7) .product-card { animation-delay: 0.7s; }
+        .col:nth-child(8) .product-card { animation-delay: 0.8s; }
+        
+        /* EFECTOS DE LOADING */
+        .loading-shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200px 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        /* BARRA DE BÚSQUEDA */
+        .search-form .input-group-lg .form-control {
+            height: 3.5rem;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-color: #e9ecef;
+        }
+
+        .search-form .input-group-lg .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+
+        .search-form .btn {
+            height: 3.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(13, 110, 253, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .search-form .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+        }
+
+        /* FILTROS SIMPLIFICADOS */
+        .form-select {
+            border-radius: 8px;
+            border-color: #e9ecef;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+
+        .btn-outline-secondary {
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-secondary:hover {
+            transform: rotate(180deg);
+        }
+
+        /* INFORMACIÓN DE RESULTADOS */
+        .alert-light {
+            border-radius: 10px;
+            border: 1px solid rgba(13, 110, 253, 0.2);
+            background-color: rgba(13, 110, 253, 0.03);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR SUPERIOR -->
+<nav class="navbar navbar-expand-lg top-navbar">
+    <div class="container">
+        <!-- Logo -->
+        <a href="/tienda" class="navbar-brand">
+            <i class="bi bi-shop"></i> C&M ESTILOS
+        </a>
+
+        <!-- Botón hamburguesa para móviles -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menú de navegación -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/tienda">INICIO</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="mujerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        MUJER
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="mujerDropdown">
+                        <li><a class="dropdown-item" href="/tienda?categoria=Mujer">Ver Todo Mujer</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/tienda?categoria=Mujer - Ropa de Dormir">Ropa de Dormir</a></li>
+                        <li><a class="dropdown-item" href="/tienda?categoria=Mujer - Básicos">Básicos</a></li>
+                        <li><a class="dropdown-item" href="/tienda?categoria=Mujer - Colecciones">Colecciones</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="hombreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        HOMBRE
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="hombreDropdown">
+                        <li><a class="dropdown-item" href="/tienda?categoria=Hombre">Ver Todo Hombre</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/tienda?categoria=Hombre - Ropa de Dormir">Ropa de Dormir</a></li>
+                        <li><a class="dropdown-item" href="/tienda?categoria=Hombre - Básicos">Básicos</a></li>
+                        <li><a class="dropdown-item" href="/tienda?categoria=Hombre - Colecciones">Colecciones</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/tienda?ofertas=true">OFERTAS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/nosotros">NOSOTROS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/contacto">CONTACTANOS</a>
+                </li>
+            </ul>
+
+            <!-- Botones de navegación -->
+            <div class="d-flex gap-2">
+                <a href="/carrito" class="btn btn-cart position-relative">
+                    <i class="bi bi-cart3"></i> Carrito
+                    <span th:if="${session.carrito != null && session.carrito.size() > 0}" 
+                          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                          th:text="${session.carrito.size()}">
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Título mejorado -->
+    <div class="text-center mb-4">
+        <h1 class="page-title">
+            <i class="bi bi-bag-heart"></i> <span th:text="${titulo}">PRODUCTOS DISPONIBLES</span>
+        </h1>
+        <p class="page-subtitle">Explora nuestro catálogo y encuentra lo que necesitas</p>
+    </div>
+
+    <!-- Mensaje si no hay productos -->
+    <div th:if="${#lists.isEmpty(productos)}" class="empty-message">
+        <i class="bi bi-inbox"></i>
+        <h3>No hay productos disponibles</h3>
+        <p>Vuelve pronto para ver nuestras novedades</p>
+    </div>
+
+    <!-- Grid de Productos -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        <div class="col" th:each="producto : ${productos}">
+            <div class="product-card" th:classappend="${producto.stockDisponible <= 0 ? 'sold-out' : ''}">
+                <!-- Badge de estado del producto -->
+                <div th:if="${producto.stockDisponible <= 0}" 
+                     class="position-absolute top-0 start-0 m-3"
+                     style="background: linear-gradient(135deg, #dc3545, #c82333); color: white; padding: 8px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; z-index: 15; box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);">
+                    <i class="bi bi-x-circle-fill"></i> AGOTADO
+                </div>
+                
+                <!-- Badge de oferta dinámico - solo si hay stock -->
+                <div th:if="${producto.descuento > 0 && producto.stockDisponible > 0}" class="offer-badge">
+                    <i class="bi bi-fire"></i> -<span th:text="${producto.descuento}">0</span>% OFF
+                </div>
+                
+                <!-- Badge de nuevo producto (solo si hay stock y es reciente) -->
+                <div th:if="${producto.fechaCreacion != null && producto.stockDisponible > 0 && T(java.time.temporal.ChronoUnit).DAYS.between(producto.fechaCreacion, T(java.time.LocalDateTime).now()) <= 30}" 
+                     class="position-absolute top-0 end-0 m-3"
+                     style="background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: 600; z-index: 10;">
+                    <i class="bi bi-star-fill"></i> NUEVO
+                </div>
+                
+                <!-- Badge alternativo para productos sin fecha (solo si hay stock) -->
+                <div th:if="${producto.fechaCreacion == null && producto.descuento == 0 && producto.stockDisponible > 0}" 
+                     class="position-absolute top-0 end-0 m-3"
+                     style="background: linear-gradient(135deg, #28a745, #20c997); color: white; padding: 6px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: 600; z-index: 10;">
+                    <i class="bi bi-check-circle-fill"></i> DISPONIBLE
+                </div>
+
+                <!-- Imagen del producto con efecto shimmer en carga -->
+                <div class="position-relative overflow-hidden">
+                    <img th:src="${producto.imagen != null and producto.imagen != '' ? '/uploads/productos/' + producto.imagen : 'https://via.placeholder.com/300x300?text=Sin+Imagen'}"
+                         th:alt="${producto.nombre}"
+                         class="product-image"
+                         th:onclick="'window.location.href=\'/producto/' + ${producto.id} + '\''">
+                    
+                    <!-- Overlay con información adicional en hover -->
+                    <div class="position-absolute bottom-0 start-0 end-0 p-3 text-white"
+                         style="background: linear-gradient(transparent, rgba(0,0,0,0.7)); opacity: 0; transition: opacity 0.3s ease;"
+                         onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0'">
+                        <small><i class="bi bi-eye"></i> Ver detalles</small>
+                    </div>
+                </div>
+
+                <!-- Cuerpo de la tarjeta -->
+                <div class="product-body">
+                    <!-- Categoría con estilo badge -->
+                    <span class="category-badge" th:text="${producto.categoria}">Categoría</span>
+                    
+                    <!-- Nombre del producto -->
+                    <h5 class="product-name" th:text="${producto.nombre}">Producto</h5>
+
+                    <!-- Precio con manejo de descuentos -->
+                    <div class="product-price">
+                        <div th:if="${producto.descuento > 0}">
+                            <span class="price-original">
+                                $<span th:text="${#numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'POINT')}">0.00</span>
+                            </span>
+                            <div class="price-discounted">
+                                $<span th:text="${#numbers.formatDecimal(producto.precio * (1 - producto.descuento / 100), 1, 'POINT', 2, 'POINT')}">0.00</span>
+                            </div>
+                        </div>
+                        <div th:unless="${producto.descuento > 0}">
+                            S/<span th:text="${#numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'POINT')}">0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Descripción corta -->
+                    <p class="product-description" 
+                       th:text="${#strings.length(producto.descripcion) > 80 ? #strings.substring(producto.descripcion, 0, 80) + '...' : producto.descripcion}">
+                        Descripción del producto
+                    </p>
+
+                    <!-- Stock con badges mejorados -->
+                    <div class="mb-3">
+                        <span th:if="${producto.stockDisponible > 10}" 
+                              class="stock-badge stock-disponible">
+                            <i class="bi bi-check-circle-fill me-1"></i> 
+                            <span th:text="${producto.stockDisponible}">0</span> En Stock
+                        </span>
+                        <span th:if="${producto.stockDisponible > 0 && producto.stockDisponible <= 10}" 
+                              class="stock-badge stock-bajo">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i> 
+                            ¡Últimas <span th:text="${producto.stockDisponible}">0</span> unidades!
+                        </span>
+                        <span th:if="${producto.stockDisponible <= 0}" 
+                              class="stock-badge stock-agotado">
+                            <i class="bi bi-x-circle-fill me-1"></i> Agotado
+                        </span>
+                    </div>
+
+                    <!-- Información adicional del producto -->
+                    <div class="row mb-3">
+                        <div class="col-6" th:if="${producto.talla != null && !producto.talla.trim().isEmpty()}">
+                            <small class="text-muted">
+                                <i class="bi bi-rulers"></i> Talla: <strong th:text="${producto.talla}">-</strong>
+                            </small>
+                        </div>
+                        <div class="col-6" th:if="${producto.color != null && !producto.color.trim().isEmpty()}">
+                            <small class="text-muted">
+                                <i class="bi bi-palette"></i> Color: <strong th:text="${producto.color}">-</strong>
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Botón Agregar al Carrito mejorado -->
+                    <button type="button"
+                            class="btn add-to-cart-btn w-100"
+                            th:class="${producto.stockDisponible > 0 ? 'btn btn-add-cart add-to-cart-btn w-100' : 'btn btn-danger w-100'}"
+                            th:data-product-id="${producto.id}"
+                            th:disabled="${producto.stockDisponible <= 0}">
+                        <i th:class="${producto.stockDisponible > 0 ? 'bi bi-cart-plus me-2' : 'bi bi-x-circle-fill me-2'}"></i>
+                        <span th:text="${producto.stockDisponible > 0 ? 'Agregar al Carrito' : 'AGOTADO'}">
+                            Agregar al Carrito
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer inspirado en Clover -->
+<footer class="bg-dark text-light mt-5 py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5>C&M ESTILOS</h5>
+                <p>Dedicados a ofrecer los mejores productos con calidad y servicio excepcional.</p>
+                <div class="mt-3">
+                    <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i> Facebook</a>
+                    <a href="#" class="text-light"><i class="bi bi-instagram"></i> Instagram</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h5>Suscríbete y obtén 10% de descuento</h5>
+                <form class="d-flex">
+                    <input type="email" class="form-control me-2" placeholder="Tu email" required>
+                    <button class="btn btn-primary" type="submit">Suscribir</button>
+                </form>
+            </div>
+        </div>
+        <hr class="my-4">
+        <div class="text-center">
+            <p>&copy; 2025 C&M ESTILOS - Todos los derechos reservados</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous">
+</script>
+
+<!-- Toast de notificaciones -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="cartToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle me-2"></i>
+                <span id="toastMessage">Producto agregado al carrito</span>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Función para actualizar el contador del carrito
+    function updateCartCounter(count) {
+        const cartBadge = document.querySelector('.btn-cart .badge');
+        if (count > 0) {
+            if (cartBadge) {
+                cartBadge.textContent = count;
+            } else {
+                // Crear el badge si no existe
+                const cartBtn = document.querySelector('.btn-cart');
+                const badge = document.createElement('span');
+                badge.className = 'position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger';
+                badge.textContent = count;
+                cartBtn.appendChild(badge);
+            }
+        } else {
+            if (cartBadge) {
+                cartBadge.remove();
+            }
+        }
+    }
+
+    // Función para mostrar toast
+    function showToast(message, isSuccess = true) {
+        const toast = document.getElementById('cartToast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        toastMessage.textContent = message;
+        toast.className = `toast align-items-center text-white ${isSuccess ? 'bg-success' : 'bg-danger'} border-0`;
+
+        const bsToast = new bootstrap.Toast(toast);
+        bsToast.show();
+    }
+
+    // Manejar clicks en botones "Agregar al Carrito"
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('add-to-cart-btn') || e.target.closest('.add-to-cart-btn')) {
+            e.preventDefault();
+
+            const button = e.target.classList.contains('add-to-cart-btn') ? e.target : e.target.closest('.add-to-cart-btn');
+            const productId = button.getAttribute('data-product-id');
+
+            if (!productId) return;
+
+            // Deshabilitar el botón temporalmente
+            button.disabled = true;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="bi bi-hourglass-split"></i> Agregando...';
+
+            // Hacer petición AJAX
+            fetch(`/carrito/ajax/agregar/${productId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: 'cantidad=1'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    updateCartCounter(data.cartCount);
+                    showToast(data.message, true);
+                } else {
+                    showToast(data.message, false);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('Error al agregar el producto al carrito', false);
+            })
+            .finally(() => {
+                // Restaurar el botón
+                button.disabled = false;
+                button.innerHTML = originalText;
+            });
+        }
+    });
+
+    // Inicializar contador del carrito al cargar la página
+    const initialCartBadge = document.querySelector('.btn-cart .badge');
+    if (initialCartBadge) {
+        // El contador ya está inicializado desde el servidor
+    } else {
+        // Si no hay badge, significa que el carrito está vacío
+        updateCartCounter(0);
+    }
+});
+</script>
+
+</body>
+</html>

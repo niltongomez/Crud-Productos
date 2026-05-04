@@ -2,12 +2,16 @@ package com.example.Sistema_de_venta.Service;
 
 import com.example.Sistema_de_venta.Entity.Usuario;
 import com.example.Sistema_de_venta.Repository.UsuarioRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-// ...eliminadas dependencias de seguridad...
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -15,17 +19,18 @@ import java.util.Optional;
 /**
  * Implementación del servicio de Usuarios
  * 
- * Gestiona toda la lógica de negocio relacionada con usuarios y autenticación.
- * El PasswordEncoder se inyecta automáticamente desde SecurityConfig.
+ * Implementa UserDetailsService de Spring Security para la autenticación.
+ * Gestiona toda la lógica de negocio relacionada con usuarios.
  */
 @Service
-public class UsuarioServiceImpl implements UsuarioService {
+public class UsuarioServiceImpl implements UsuarioService, UserDetailsService {
 
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    @Autowired
-    public UsuarioServiceImpl(UsuarioRepository usuarioRepository) {
+    public UsuarioServiceImpl(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     /**
@@ -36,7 +41,32 @@ public class UsuarioServiceImpl implements UsuarioService {
      * @return UserDetails con la información del usuario para Spring Security
      * @throws UsernameNotFoundException si el usuario no existe
      */
-    // ...eliminado método de login de Spring Security...
+    @Override
+    @Transactional(readOnly = true)
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        Usuario usuario = usuarioRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + username));
+
+        // Verificar si el usuario está activo
+        if (!usuario.getActivo()) {
+            throw new UsernameNotFoundException("Usuario inactivo: " + username);
+        }
+
+        // Crear la autoridad (rol) para Spring Security
+        List<GrantedAuthority> authorities = new ArrayList<>();
+        authorities.add(new SimpleGrantedAuthority(usuario.getRol()));
+
+        // Retornar UserDetails (objeto de Spring Security)
+        return User.builder()
+                .username(usuario.getUsername())
+                .password(usuario.getPassword())
+                .authorities(authorities)
+                .accountExpired(false)
+                .accountLocked(false)
+                .credentialsExpired(false)
+                .disabled(!usuario.getActivo())
+                .build();
+    }
 
     /**
      * Crea un nuevo usuario y encripta su contraseña
@@ -52,8 +82,8 @@ public class UsuarioServiceImpl implements UsuarioService {
             throw new RuntimeException("El nombre de usuario ya existe: " + usuario.getUsername());
         }
 
-        // Guardar la contraseña en texto plano (sin encriptar)
-        usuario.setPassword(usuario.getPassword());
+        // Encriptar la contraseña usando BCrypt
+        usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
 
         // Asegurarse de que el rol comience con "ROLE_"
         if (!usuario.getRol().startsWith("ROLE_")) {
@@ -101,9 +131,9 @@ public class UsuarioServiceImpl implements UsuarioService {
         usuarioExistente.setRol(usuarioActualizado.getRol());
         usuarioExistente.setActivo(usuarioActualizado.getActivo());
 
-        // Si se proporciona una nueva contraseña, guardarla en texto plano
+        // Si se proporciona una nueva contraseña, encriptarla
         if (usuarioActualizado.getPassword() != null && !usuarioActualizado.getPassword().isEmpty()) {
-            usuarioExistente.setPassword(usuarioActualizado.getPassword());
+            usuarioExistente.setPassword(passwordEncoder.encode(usuarioActualizado.getPassword()));
         }
 
         return usuarioRepository.save(usuarioExistente);

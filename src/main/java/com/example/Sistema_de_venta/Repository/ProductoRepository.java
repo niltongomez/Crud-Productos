@@ -1,6 +1,8 @@
 package com.example.Sistema_de_venta.Repository;
 
 import com.example.Sistema_de_venta.Entity.Producto;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -11,6 +13,9 @@ import java.util.List;
 
 @Repository
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
+    @Query("SELECT p FROM Producto p WHERE p.activo = true OR p.activo IS NULL")
+    Page<Producto> findActivos(Pageable pageable);
+
     // JpaRepository provides:
     // - save(Producto) -> for Registrar (Crear) and Modificar
     // - findById(Long) -> for Buscar (Ver individual)

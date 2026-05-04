@@ -1,6 +1,7 @@
 package com.example.Sistema_de_venta.Service;
 
 import com.example.Sistema_de_venta.Entity.Producto;
+import org.springframework.data.domain.Page;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -38,4 +39,7 @@ public interface ProductoService {
      * @return El Producto actualizado.
      */
     Producto actualizarStock(Long id, int cantidadCambio);
+
+    // Paginación para paneles con muchos productos
+    Page<Producto> obtenerPagina(int page, int size);
 }

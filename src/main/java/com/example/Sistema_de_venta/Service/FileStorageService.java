@@ -14,7 +14,7 @@ import java.util.UUID;
 @Service
 public class FileStorageService {
 
-    @Value("${upload.path}")
+    @Value("${app.upload.path}")
     private String uploadPath;
 
     /**

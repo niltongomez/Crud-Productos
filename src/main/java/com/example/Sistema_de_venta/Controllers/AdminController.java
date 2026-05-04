@@ -3,7 +3,7 @@ package com.example.Sistema_de_venta.Controllers;
 import com.example.Sistema_de_venta.Entity.Producto;
 import com.example.Sistema_de_venta.Service.FileStorageService;
 import com.example.Sistema_de_venta.Service.ProductoService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -21,7 +21,6 @@ public class AdminController {
     private final ProductoService productoService;
     private final FileStorageService fileStorageService;
 
-    @Autowired
     public AdminController(ProductoService productoService, FileStorageService fileStorageService) {
         this.productoService = productoService;
         this.fileStorageService = fileStorageService;
@@ -31,8 +30,24 @@ public class AdminController {
     // Mostrar panel de administración de productos
     // ===============================================================
     @GetMapping
-    public String visualizarAdminProductos(Model model) {
-        model.addAttribute("productos", productoService.obtenerTodos());
+    public String accesoAdmin() {
+        return "redirect:/admin-login";
+    }
+
+    @GetMapping("/panel")
+    public String visualizarAdminProductos(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "12") int size,
+            Model model) {
+        int safeSize = Math.min(Math.max(size, 6), 24);
+        Page<Producto> productosPage = productoService.obtenerPagina(page, safeSize);
+
+        model.addAttribute("productos", productosPage.getContent());
+        model.addAttribute("currentPage", productosPage.getNumber());
+        model.addAttribute("totalPages", productosPage.getTotalPages());
+        model.addAttribute("pageSize", safeSize);
+        model.addAttribute("hasNext", productosPage.hasNext());
+        model.addAttribute("hasPrevious", productosPage.hasPrevious());
         return "admin/productos"; // → src/main/resources/templates/admin/productos.html
     }
 
@@ -61,9 +76,9 @@ public class AdminController {
             productoService.guardar(producto);
         } catch (IOException e) {
             // Manejar error de subida de archivo
-            return "redirect:/admin?error=imagen";
+            return "redirect:/admin/panel?error=imagen";
         }
-        return "redirect:/admin";
+        return "redirect:/admin/panel";
     }
 
     // ===============================================================
@@ -73,7 +88,7 @@ public class AdminController {
     public String mostrarFormularioEditar(@PathVariable Long id, Model model) {
         Producto producto = productoService.obtenerPorId(id).orElse(null);
         if (producto == null) {
-            return "redirect:/admin";
+            return "redirect:/admin/panel";
         }
         model.addAttribute("producto", producto);
         model.addAttribute("accion", "editar");
@@ -101,9 +116,9 @@ public class AdminController {
             }
             productoService.actualizar(id, producto);
         } catch (IOException e) {
-            return "redirect:/admin?error=imagen";
+            return "redirect:/admin/panel?error=imagen";
         }
-        return "redirect:/admin";
+        return "redirect:/admin/panel";
     }
 
     // ===============================================================
@@ -111,25 +126,16 @@ public class AdminController {
     // ===============================================================
     @GetMapping("/eliminar/{id}")
     public String eliminarProducto(@PathVariable Long id) {
-        // Obtener producto para conocer la imagen (no eliminar todavía)
         Producto producto = productoService.obtenerPorId(id).orElse(null);
         if (producto == null) {
-            return "redirect:/admin";
+            return "redirect:/admin/panel";
         }
         try {
-            // Intentar eliminar el producto. Si hay ventas que lo referencian,
-            // se lanzará DataIntegrityViolationException y no eliminaremos la imagen.
+            // Eliminación lógica: el producto desaparece de tienda sin romper ventas históricas.
             productoService.eliminar(id);
-            // Solo eliminar la imagen si la eliminación del producto fue exitosa
-            if (producto.getImagen() != null) {
-                fileStorageService.eliminarImagen(producto.getImagen());
-            }
-            return "redirect:/admin?success=eliminado";
-        } catch (org.springframework.dao.DataIntegrityViolationException ex) {
-            // Producto referenciado por ventas, no se puede eliminar
-            return "redirect:/admin?error=constraint";
+            return "redirect:/admin/panel?success=eliminado";
         } catch (Exception ex) {
-            return "redirect:/admin?error=unknown";
+            return "redirect:/admin/panel?error=unknown";
         }
     }
 
@@ -138,6 +144,6 @@ public class AdminController {
     public String actualizarStock(@PathVariable Long id,
                                   @RequestParam("cantidadCambio") int cantidadCambio) {
         productoService.actualizarStock(id, cantidadCambio);
-        return "redirect:/admin";
+        return "redirect:/admin/panel";
     }
 }

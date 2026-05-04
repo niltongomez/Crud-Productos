@@ -2,7 +2,6 @@ package com.example.Sistema_de_venta.Controllers;
 
 import com.example.Sistema_de_venta.Entity.Usuario;
 import com.example.Sistema_de_venta.Service.UsuarioService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +21,6 @@ public class UsuarioController {
 
     private final UsuarioService usuarioService;
 
-    @Autowired
     public UsuarioController(UsuarioService usuarioService) {
         this.usuarioService = usuarioService;
     }

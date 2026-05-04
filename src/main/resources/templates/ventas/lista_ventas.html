@@ -146,6 +146,15 @@
             <a th:href="@{/ventas/carrito}" class="btn btn-success me-2">
                 <i class="bi bi-cart3"></i> Ir al Carrito
             </a>
+            <a th:href="@{/admin/dashboard}" class="btn btn-info me-2">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <form th:action="@{/logout}" method="post" class="d-inline me-2">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesion
+                </button>
+            </form>
             <a th:href="@{/productos}" class="btn btn-outline-primary">
                 <i class="bi bi-arrow-left"></i> Catálogo
             </a>
@@ -170,8 +179,8 @@
         </div>
         <div class="col-md-4">
             <div class="stats-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                <i class="bi bi-currency-dollar" style="font-size: 2rem; opacity: 0.8;"></i>
-                <h3>$<span th:text="${totalVentas != null ? #numbers.formatDecimal(totalVentas, 1, 'POINT', 2, 'POINT') : '0.00'}">0.00</span></h3>
+                <i class="bi bi-cash-coin" style="font-size: 2rem; opacity: 0.8;"></i>
+                <h3>S/<span th:text="${totalVentas != null ? #numbers.formatDecimal(totalVentas, 1, 'POINT', 2, 'POINT') : '0.00'}">0.00</span></h3>
                 <p>Total Facturado</p>
             </div>
         </div>
@@ -216,9 +225,9 @@
                             </span>
                             <span th:text="${venta.metodoPago}">Efectivo</span>
                         </td>
-                        <td>$<span th:text="${#numbers.formatDecimal(venta.subtotal, 1, 'POINT', 2, 'POINT')}">0.00</span></td>
-                        <td>$<span th:text="${#numbers.formatDecimal(venta.descuento, 1, 'POINT', 2, 'POINT')}">0.00</span></td>
-                        <td><strong>$<span th:text="${#numbers.formatDecimal(venta.total, 1, 'POINT', 2, 'POINT')}">0.00</span></strong></td>
+                        <td>S/<span th:text="${#numbers.formatDecimal(venta.subtotal, 1, 'POINT', 2, 'POINT')}">0.00</span></td>
+                        <td>S/<span th:text="${#numbers.formatDecimal(venta.descuento, 1, 'POINT', 2, 'POINT')}">0.00</span></td>
+                        <td><strong>S/<span th:text="${#numbers.formatDecimal(venta.total, 1, 'POINT', 2, 'POINT')}">0.00</span></strong></td>
                         <td>
                             <span th:class="${venta.estado == 'Completada' ? 'badge-completada' : 'badge-cancelada'}"
                                   th:text="${venta.estado}">Completada</span>

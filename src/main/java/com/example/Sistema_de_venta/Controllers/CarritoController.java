@@ -82,9 +82,16 @@ public class CarritoController {
         Producto producto = productoOpt.get();
         boolean agregado = carritoService.agregarProducto(session, producto, cantidad);
 
+        int cantidadProducto = carritoService.obtenerCarrito(session).stream()
+            .filter(item -> item.getProductoId().equals(productoId))
+            .mapToInt(ItemCarrito::getCantidad)
+            .sum();
+
         response.put("success", agregado);
         response.put("message", agregado ? "Producto agregado al carrito" : "Stock insuficiente");
         response.put("cartCount", carritoService.contarProductos(session));
+        response.put("productQuantity", cantidadProducto);
+        response.put("addedDelta", agregado ? cantidad : 0);
 
         return response;
     }

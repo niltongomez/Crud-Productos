@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${accion == 'editar'} ? 'Editar Producto' : 'Nuevo Producto'"></title>
+    <title th:text="${accion == 'editar'} ? 'Editar Producto - C&M ESTILOS' : 'Nuevo Producto - C&M ESTILOS'"></title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet"
@@ -15,109 +15,296 @@
 
     <style>
         :root {
-            --primary-blue: #0d6efd;
-            --success-green: #198754;
-            --danger-red: #dc3545;
-            --light-bg: #f8f9fa;
-            --card-bg: #ffffff;
-            --text-dark: #212529;
-            --text-muted: #6c757d;
-            --border-color: #dee2e6;
-            --pastel-blue: #e9f2ff;
+            /* 🎨 Paleta de colores moderna */
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            
+            /* Sombras */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+            
+            --text-dark: #2d3748;
+            --text-light: #718096;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
         
         body {
-            background: var(--light-bg);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
-            padding: 20px 0;
+            padding: 40px 20px;
             color: var(--text-dark);
         }
         
+        /* Fondo optimizado */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 119, 198, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* 🎬 Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 🎴 Form Card - Optimizado */
         .form-card {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            padding: 40px;
-            max-width: 750px;
-            margin: 20px auto;
-            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: var(--shadow-xl);
+            padding: 50px;
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 0.5s ease;
         }
         
         .form-card h2 {
-            color: var(--primary-blue);
-            font-weight: 700;
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: -1px;
         }
         
+        .form-card h2 i {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* 📝 Form Labels */
         .form-label {
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
         
+        /* 🔲 Form Controls */
         .form-control, .form-select {
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-            padding: 12px;
-            transition: all 0.2s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 14px;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.95);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+            font-size: 1rem;
+            color: var(--text-dark);
         }
         
         .form-control:focus, .form-select:focus {
-            border-color: var(--primary-blue);
-            box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+            border-color: #4facfe;
+            box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.2);
+            background: white;
+            transform: translateY(-2px);
+        }
+        
+        .form-control::placeholder {
+            color: var(--text-light);
+        }
+        
+        .form-control[readonly] {
+            background: rgba(255, 255, 255, 0.6);
+            cursor: not-allowed;
+        }
+        
+        /* 🖼️ Image Preview */
+        .image-preview-container {
+            margin-top: 20px;
+            text-align: center;
         }
         
         .image-preview {
-            max-width: 250px;
-            max-height: 250px;
-            margin-top: 15px;
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
+            max-width: 300px;
+            max-height: 300px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
             display: none;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
         }
         
+        .image-preview:hover {
+            transform: scale(1.05);
+        }
+        
+        /* 📤 Custom File Upload */
         .custom-file-upload {
-            border: 2px dashed var(--border-color);
-            border-radius: 12px;
-            padding: 24px;
+            border: 3px dashed rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 40px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.15s ease;
-            background: white;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.15);
         }
         
         .custom-file-upload:hover {
-            background: #f8f9fb;
-            border-color: var(--primary-blue);
-            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #4facfe;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .custom-file-upload i {
+            font-size: 3rem;
+            background: var(--success-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .custom-file-upload strong {
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .custom-file-upload small {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Imagen actual al editar */
+        .imagen-actual {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .imagen-actual p {
+            color: white;
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+        
+        .imagen-actual img {
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* 🔘 Botones */
+        .btn {
+            padding: 14px 40px;
+            font-weight: 700;
+            border-radius: 14px;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.05rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.5s ease;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
         }
         
         .btn-primary {
-            background: var(--primary-blue);
-            border: none;
-            padding: 12px 35px;
-            font-weight: 600;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-        }
-        
-        .btn-primary:hover {
-            background: #1d4ed8;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+            background: var(--success-gradient) !important;
+            color: white !important;
         }
         
         .btn-outline-secondary {
-            border: 2px solid var(--text-muted);
-            padding: 12px 35px;
-            font-weight: 600;
-            border-radius: 8px;
-            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+            border: 2px solid rgba(255, 255, 255, 0.5) !important;
         }
         
         .btn-outline-secondary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(108, 117, 125, 0.2);
+            background: rgba(255, 255, 255, 0.3) !important;
+            border-color: white !important;
+        }
+        
+        /* 📱 Responsive */
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 30px 20px;
+            }
+            
+            .form-card h2 {
+                font-size: 1.6rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 0.95rem;
+            }
         }
     </style>
 </head>
@@ -125,8 +312,8 @@
 
 <div class="container">
     <div class="form-card">
-        <h2 class="text-center mb-4 fw-bold">
-            <i th:class="${accion == 'editar'} ? 'bi bi-pencil-square' : 'bi bi-plus-circle'" style="margin-right: 10px;"></i>
+        <h2>
+            <i th:class="${accion == 'editar'} ? 'bi bi-pencil-square' : 'bi bi-plus-circle'"></i>
             <span th:text="${accion == 'editar'} ? 'EDITAR PRODUCTO' : 'NUEVO PRODUCTO'"></span>
         </h2>
 
@@ -138,88 +325,72 @@
             <input type="hidden" th:if="${accion == 'editar'}" th:field="*{id}" />
             <input type="hidden" th:if="${accion == 'editar'}" th:field="*{imagen}" />
 
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold">Nombre:</label>
-                    <input type="text" th:field="*{nombre}" class="form-control" placeholder="Ej: Camiseta Clásica" required>
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <label class="form-label"><i class="bi bi-tag-fill"></i> Nombre del Producto</label>
+                    <input type="text" th:field="*{nombre}" class="form-control" placeholder="Ej: Camiseta Clásica Elegante" required>
                 </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold">Género:</label>
-                    <select class="form-select" id="genero" required>
-                        <option value="">Seleccionar género</option>
-                        <option value="Mujer">Mujer</option>
-                        <option value="Hombre">Hombre</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold">Tipo de Producto:</label>
-                    <select class="form-select" id="tipoProducto" required>
-                        <option value="">Seleccionar tipo</option>
-                        <option value="Básicos">Básicos</option>
-                        <option value="Colecciones">Colecciones</option>
-                        <option value="Ropa de Dormir">Ropa de Dormir</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold">Categoría Final:</label>
-                    <input type="text" th:field="*{categoria}" class="form-control" id="categoriaFinal" readonly placeholder="Se generará automáticamente">
-                </div>
-            </div>
-
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold">Talla:</label>
-                    <input type="text" th:field="*{talla}" class="form-control" placeholder="Ej: M, L, S">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold">Color:</label>
-                    <input type="text" th:field="*{color}" class="form-control" placeholder="Ej: Negro, Azul">
-                </div>
-            </div>
-
-            <div class="row mb-3">
                 <div class="col-md-4">
-                    <label class="form-label fw-semibold">Precio:</label>
+                    <label class="form-label"><i class="bi bi-bookmark-star-fill"></i> Categoría</label>
+                    <select class="form-select" th:field="*{categoria}" id="categoria" required>
+                        <option value="">Seleccionar categoría</option>
+                        <option value="Mujeres">Mujeres</option>
+                        <option value="Varones">Varones</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label"><i class="bi bi-rulers"></i> Talla</label>
+                    <input type="text" th:field="*{talla}" class="form-control" placeholder="Ej: M, L, XL, S">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label"><i class="bi bi-palette-fill"></i> Color</label>
+                    <input type="text" th:field="*{color}" class="form-control" placeholder="Ej: Negro, Azul, Rojo">
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <label class="form-label"><i class="bi bi-cash-coin"></i> Precio (S/)</label>
                     <input type="number" th:field="*{precio}" step="0.01" class="form-control" placeholder="0.00" required>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label fw-semibold">Descuento (%):</label>
+                    <label class="form-label"><i class="bi bi-percent"></i> Descuento (%)</label>
                     <input type="number" th:field="*{descuento}" step="0.01" min="0" max="100" class="form-control" placeholder="0.00">
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label fw-semibold">Stock disponible:</label>
-                    <input type="number" th:field="*{stockDisponible}" class="form-control" min="0" required>
+                    <label class="form-label"><i class="bi bi-box-seam"></i> Stock Disponible</label>
+                    <input type="number" th:field="*{stockDisponible}" class="form-control" min="0" placeholder="0" required>
                 </div>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Descripción:</label>
-                <textarea th:field="*{descripcion}" class="form-control" rows="3" placeholder="Detalles del material y cuidados."></textarea>
+            <div class="mb-4">
+                <label class="form-label"><i class="bi bi-card-text"></i> Descripción</label>
+                <textarea th:field="*{descripcion}" class="form-control" rows="4" placeholder="Describe el producto, sus características, material, cuidados, etc."></textarea>
             </div>
 
             <!-- Campo de imagen -->
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Imagen del Producto:</label>
+            <div class="mb-4">
+                <label class="form-label"><i class="bi bi-camera-fill"></i> Imagen del Producto</label>
                 
                 <!-- Mostrar imagen actual si está editando -->
-                <div th:if="${accion == 'editar' && producto.imagen != null}" class="mb-2">
-                    <p class="text-muted small">Imagen actual:</p>
-                    <img th:src="@{'/uploads/' + ${producto.imagen}}" 
+                <div th:if="${accion == 'editar' && producto.imagen != null}" class="imagen-actual">
+                    <p><i class="bi bi-image"></i> Imagen Actual:</p>
+                    <img th:src="@{'/uploads/productos/' + ${producto.imagen}}" 
                          alt="Imagen actual" 
                          class="img-thumbnail"
-                         style="max-width: 150px; max-height: 150px;">
+                         style="max-width: 200px; max-height: 200px;">
                 </div>
 
                 <label for="imagenFile" class="custom-file-upload">
                     <div>
-                        <i class="bi bi-camera" style="font-size: 2.2rem; color: var(--primary-blue);"></i>
-                        <p class="mb-0 mt-2">
-                            <strong th:text="${accion == 'editar'} ? 'Cambiar imagen' : 'Seleccionar imagen'">Seleccionar imagen</strong>
+                        <i class="bi bi-cloud-upload"></i>
+                        <p class="mb-0 mt-3">
+                            <strong th:text="${accion == 'editar'} ? 'Cambiar Imagen del Producto' : 'Subir Imagen del Producto'">Subir Imagen</strong>
                         </p>
-                        <small class="text-muted">JPG, PNG o GIF (Max. 5MB)</small>
+                        <small>JPG, PNG o GIF (Máximo 5MB)</small>
                     </div>
                 </label>
                 <input type="file" 
@@ -229,17 +400,27 @@
                        class="form-control d-none"
                        onchange="previewImage(event)">
                 
-                <!-- Preview de la imagen -->
-                <img id="imagePreview" class="image-preview img-thumbnail" alt="Vista previa">
+                <!-- Preview de la nueva imagen -->
+                <div class="image-preview-container">
+                    <img id="imagePreview" class="image-preview img-thumbnail" alt="Vista previa">
+                </div>
             </div>
 
-            <div class="d-flex justify-content-between mt-4">
-                <a th:href="@{/admin}" class="btn btn-outline-secondary btn-lg">
-                    <i class="bi bi-arrow-left"></i> Volver
-                </a>
-                <button type="submit" class="btn btn-primary btn-lg">
-                    <i th:class="${accion == 'editar'} ? 'bi bi-check-circle' : 'bi bi-save'"></i>
-                    <span th:text="${accion == 'editar'} ? ' Actualizar' : ' Guardar'"></span>
+            <div class="d-flex justify-content-between mt-5">
+                <div class="d-flex gap-2">
+                    <a th:href="@{/admin/panel}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver al Panel
+                    </a>
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button type="submit" class="btn btn-outline-secondary">
+                            <i class="bi bi-box-arrow-right"></i> Cerrar Sesion
+                        </button>
+                    </form>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i th:class="${accion == 'editar'} ? 'bi bi-check-circle-fill' : 'bi bi-save-fill'"></i>
+                    <span th:text="${accion == 'editar'} ? ' Actualizar Producto' : ' Guardar Producto'"></span>
                 </button>
             </div>
         </form>
@@ -252,32 +433,6 @@
 </script>
 
 <script>
-    // Función para generar categoría automáticamente
-    function generarCategoria() {
-        const genero = document.getElementById('genero').value;
-        const tipo = document.getElementById('tipoProducto').value;
-        const categoriaFinal = document.getElementById('categoriaFinal');
-        
-        if (genero && tipo) {
-            categoriaFinal.value = genero + ' - ' + tipo;
-        } else {
-            categoriaFinal.value = '';
-        }
-    }
-
-    // Función para cargar valores al editar
-    function cargarValoresEdicion() {
-        const categoriaActual = document.getElementById('categoriaFinal').value;
-        
-        if (categoriaActual && categoriaActual.includes(' - ')) {
-            const partes = categoriaActual.split(' - ');
-            if (partes.length === 2) {
-                document.getElementById('genero').value = partes[0];
-                document.getElementById('tipoProducto').value = partes[1];
-            }
-        }
-    }
-
     // Función para previsualizar la imagen
     function previewImage(event) {
         const preview = document.getElementById('imagePreview');
@@ -295,12 +450,18 @@
 
     // Event listeners
     document.addEventListener('DOMContentLoaded', function() {
-        // Cargar valores si estamos editando
-        cargarValoresEdicion();
-        
-        // Agregar event listeners para cambios
-        document.getElementById('genero').addEventListener('change', generarCategoria);
-        document.getElementById('tipoProducto').addEventListener('change', generarCategoria);
+        const categoriaSelect = document.getElementById('categoria');
+        const categoriaActual = categoriaSelect ? categoriaSelect.value : '';
+
+        // Normaliza categorías antiguas al nuevo formato (Mujeres/Varones)
+        if (categoriaSelect && categoriaActual) {
+            const lower = categoriaActual.toLowerCase();
+            if (lower.startsWith('mujer')) {
+                categoriaSelect.value = 'Mujeres';
+            } else if (lower.startsWith('hombre')) {
+                categoriaSelect.value = 'Varones';
+            }
+        }
     });
 </script>
 </body>

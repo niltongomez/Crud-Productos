@@ -2,7 +2,10 @@ package com.example.Sistema_de_venta.Service;
 
 import com.example.Sistema_de_venta.Entity.Producto;
 import com.example.Sistema_de_venta.Repository.ProductoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,7 +15,6 @@ public class ProductoServiceImpl implements ProductoService {
 
     private final ProductoRepository productoRepository;
 
-    @Autowired
     public ProductoServiceImpl(ProductoRepository productoRepository) {
         this.productoRepository = productoRepository;
     }
@@ -22,6 +24,9 @@ public class ProductoServiceImpl implements ProductoService {
     // ===============================================================
     @Override
     public Producto guardar(Producto producto) {
+        if (producto.getActivo() == null) {
+            producto.setActivo(true);
+        }
         return productoRepository.save(producto);
     }
 
@@ -30,7 +35,9 @@ public class ProductoServiceImpl implements ProductoService {
     // ===============================================================
     @Override
     public List<Producto> obtenerTodos() {
-        return productoRepository.findAll();
+        return productoRepository.findAll().stream()
+                .filter(p -> p.getActivo() == null || p.getActivo())
+                .toList();
     }
 
     // ===============================================================
@@ -38,7 +45,8 @@ public class ProductoServiceImpl implements ProductoService {
     // ===============================================================
     @Override
     public Optional<Producto> obtenerPorId(Long id) {
-        return productoRepository.findById(id);
+        return productoRepository.findById(id)
+                .filter(p -> p.getActivo() == null || p.getActivo());
     }
 
     // ===============================================================
@@ -70,9 +78,10 @@ public class ProductoServiceImpl implements ProductoService {
     // ===============================================================
     @Override
     public void eliminar(Long id) {
-        if (productoRepository.existsById(id)) {
-            productoRepository.deleteById(id);
-        }
+        productoRepository.findById(id).ifPresent(producto -> {
+            producto.setActivo(false);
+            productoRepository.save(producto);
+        });
     }
 
     // ===============================================================
@@ -83,7 +92,9 @@ public class ProductoServiceImpl implements ProductoService {
         if (termino == null || termino.trim().isEmpty()) {
             return obtenerTodos(); // Si no hay término de búsqueda, devolver todos los productos
         }
-        return productoRepository.buscarPorTermino(termino.trim());
+        return productoRepository.buscarPorTermino(termino.trim()).stream()
+                .filter(p -> p.getActivo() == null || p.getActivo())
+                .toList();
     }
 
     // ===============================================================
@@ -104,7 +115,9 @@ public class ProductoServiceImpl implements ProductoService {
         
         return productoRepository.buscarConFiltros(
             termino, categoria, precioMin, precioMax, soloEnStock, soloOfertas, ordenamiento
-        );
+        ).stream()
+         .filter(p -> p.getActivo() == null || p.getActivo())
+         .toList();
     }
 
     // ===============================================================
@@ -112,7 +125,7 @@ public class ProductoServiceImpl implements ProductoService {
     // ===============================================================
     @Override
     public List<String> obtenerCategorias() {
-        return productoRepository.findAll().stream()
+        return obtenerTodos().stream()
                 .map(Producto::getCategoria)
                 .filter(categoria -> categoria != null && !categoria.trim().isEmpty())
                 .distinct()
@@ -140,5 +153,13 @@ public class ProductoServiceImpl implements ProductoService {
         } else {
             throw new IllegalArgumentException("❌ Producto no encontrado con ID: " + id);
         }
+    }
+
+    @Override
+    public Page<Producto> obtenerPagina(int page, int size) {
+        int safePage = Math.max(page, 0);
+        int safeSize = Math.max(size, 1);
+        Pageable pageable = PageRequest.of(safePage, safeSize, Sort.by(Sort.Direction.DESC, "id"));
+        return productoRepository.findActivos(pageable);
     }
 }

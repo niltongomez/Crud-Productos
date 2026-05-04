@@ -5,7 +5,6 @@ import com.example.Sistema_de_venta.Entity.Producto;
 import com.example.Sistema_de_venta.Entity.Venta;
 import com.example.Sistema_de_venta.Repository.ProductoRepository;
 import com.example.Sistema_de_venta.Repository.VentaRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,7 +18,6 @@ public class VentaServiceImpl implements VentaService {
     private final VentaRepository ventaRepository;
     private final ProductoRepository productoRepository;
 
-    @Autowired
     public VentaServiceImpl(VentaRepository ventaRepository, ProductoRepository productoRepository) {
         this.ventaRepository = ventaRepository;
         this.productoRepository = productoRepository;

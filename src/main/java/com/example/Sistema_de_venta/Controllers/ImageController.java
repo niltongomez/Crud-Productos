@@ -24,7 +24,7 @@ import java.nio.file.Paths;
 @Controller
 public class ImageController {
 
-    @Value("${upload.path}")
+    @Value("${app.upload.path}")
     private String uploadPath;
 
     /**

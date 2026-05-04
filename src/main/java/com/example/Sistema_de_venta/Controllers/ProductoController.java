@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/productos")
 public class ProductoController {
 
-    @GetMapping("/")
+    @GetMapping({"", "/"})
     public String redirigirATienda() {
         return "redirect:/tienda";
     }

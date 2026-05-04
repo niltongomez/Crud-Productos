@@ -498,10 +498,10 @@
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div>
                             <span th:if="${producto.descuento > 0}" class="text-muted text-decoration-line-through">
-                                $<span th:text="${#numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'POINT')}">50.00</span>
+                                S/<span th:text="${#numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'POINT')}">50.00</span>
                             </span>
                             <span class="price-badge">
-                                $<span th:text="${producto.descuento > 0 ? #numbers.formatDecimal(producto.precio * (1 - producto.descuento / 100), 1, 'POINT', 2, 'POINT') : #numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'POINT')}">50.00</span>
+                                S/<span th:text="${producto.descuento > 0 ? #numbers.formatDecimal(producto.precio * (1 - producto.descuento / 100), 1, 'POINT', 2, 'POINT') : #numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'POINT')}">50.00</span>
                             </span>
                         </div>
                         <span class="category-badge" th:text="${producto.categoria}">Categoría</span>

@@ -1,0 +1,49 @@
+{
+  "groups": [
+    {
+      "name": "app",
+      "type": "com.example.Sistema_de_venta.Config.AppProperties",
+      "description": "Propiedades personalizadas de la aplicación"
+    },
+    {
+      "name": "app.upload",
+      "type": "com.example.Sistema_de_venta.Config.AppProperties$Upload",
+      "sourceType": "com.example.Sistema_de_venta.Config.AppProperties"
+    },
+    {
+      "name": "app.reniec",
+      "type": "com.example.Sistema_de_venta.Config.AppProperties$Reniec",
+      "sourceType": "com.example.Sistema_de_venta.Config.AppProperties"
+    },
+    {
+      "name": "app.reniec.api",
+      "type": "com.example.Sistema_de_venta.Config.AppProperties$Reniec$Api",
+      "sourceType": "com.example.Sistema_de_venta.Config.AppProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "app.upload.path",
+      "type": "java.lang.String",
+      "description": "Ruta del directorio para almacenar archivos cargados",
+      "sourceType": "com.example.Sistema_de_venta.Config.AppProperties$Upload"
+    },
+    {
+      "name": "app.reniec.api.token",
+      "type": "java.lang.String",
+      "description": "Token de autenticación para la API de RENIEC",
+      "sourceType": "com.example.Sistema_de_venta.Config.AppProperties$Reniec$Api"
+    }
+  ],
+  "hints": [
+    {
+      "name": "app.upload.path",
+      "values": [
+        {
+          "value": "uploads/productos",
+          "description": "Directorio por defecto para productos"
+        }
+      ]
+    }
+  ]
+}

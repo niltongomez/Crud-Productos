@@ -159,7 +159,7 @@ public class VentaController {
             try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
                 ITextRenderer renderer = new ITextRenderer();
 
-                String baseUrl = UriComponentsBuilder.fromHttpUrl(request.getRequestURL().toString())
+                String baseUrl = UriComponentsBuilder.fromUriString(request.getRequestURL().toString())
                         .replacePath(request.getContextPath()).build().toString();
 
                 renderer.setDocumentFromString(html, baseUrl);

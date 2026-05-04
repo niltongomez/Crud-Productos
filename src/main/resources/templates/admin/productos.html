@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Administrar Productos</title>
+    <title>Panel de Administración - C&M ESTILOS</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet"
@@ -15,81 +15,228 @@
 
     <style>
         :root {
-            --primary-blue: #0d6efd;
-            --success-green: #198754;
-            --danger-red: #dc3545;
-            --light-bg: #f8f9fa;
-            --card-bg: #ffffff;
-            --text-dark: #212529;
-            --text-muted: #6c757d;
-            --border-color: #dee2e6;
+            /* 🎨 Paleta de colores moderna */
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --warning-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --info-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            
+            /* Sombras modernas */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+            
+            --text-dark: #2d3748;
+            --text-light: #718096;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
         
         body {
-            background: var(--light-bg);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
             color: var(--text-dark);
+            overflow-x: hidden;
         }
         
+        /* Fondo optimizado - sin animaciones pesadas */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 119, 198, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* 🎬 Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        /* 🎯 Header Bar - Optimizado */
         .header-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 2rem;
-            padding: 20px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+            padding: 30px 40px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            animation: slideInFromTop 0.4s ease;
         }
         
         .header-bar h1 {
-            color: var(--primary-blue);
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin: 0;
-            font-weight: 700;
+            font-weight: 800;
+            font-size: 2.2rem;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
         .nav-buttons {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            flex-wrap: wrap;
         }
         
         .nav-buttons .btn {
-            padding: 10px 20px;
-            font-size: 1rem;
-            font-weight: 500;
-        }
-        
-        .product-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
             border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-md);
+            position: relative;
             overflow: hidden;
         }
+        
+        .nav-buttons .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.5s ease;
+        }
+        
+        .nav-buttons .btn:hover::before {
+            left: 100%;
+        }
+        
+        .nav-buttons .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-success {
+            background: var(--success-gradient) !important;
+        }
+        
+        .btn-warning {
+            background: var(--warning-gradient) !important;
+            color: #333 !important;
+        }
+        
+        .btn-info {
+            background: var(--info-gradient) !important;
+            color: #333 !important;
+        }
+        
+        .btn-primary {
+            background: var(--primary-gradient) !important;
+        }
+        
+        .btn-danger {
+            background: var(--danger-gradient) !important;
+        }
+        
+        /* 🎴 Product Cards - Optimizado */
+        .product-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            animation: fadeInUp 0.4s ease backwards;
+            will-change: transform;
+        }
+        
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
         
         .product-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
         }
         
+        /* 🖼️ Image Container */
         .image-container {
             position: relative;
-            height: 200px;
+            height: 250px;
             overflow: hidden;
-            background: #f8f9fa;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
         }
         
         .product-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.3s ease;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
-        .product-image:hover {
-            transform: scale(1.05);
+        .product-card:hover .product-image {
+            transform: scale(1.1);
         }
         
         .image-overlay {
@@ -98,7 +245,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0,0,0,0.5);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
             display: flex;
             align-items: center;
             justify-content: center;
@@ -107,120 +254,246 @@
             cursor: pointer;
         }
         
+        .image-overlay i {
+            font-size: 3rem;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
         .image-container:hover .image-overlay {
             opacity: 1;
         }
         
         .no-image {
-            height: 200px;
+            height: 250px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #e9ecef;
-            color: #6c757d;
-            font-size: 3rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 3.5rem;
         }
         
+        /* 📝 Card Body */
         .card-body {
-            padding: 20px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.98);
+        }
+        
+        .card-title {
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+        
+        .card-subtitle {
+            color: var(--text-light);
+            font-size: 0.85rem;
         }
         
         .price-badge {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: var(--primary-blue);
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
         .category-badge {
-            background: var(--primary-blue);
+            background: var(--primary-gradient);
             color: white;
-            padding: 4px 8px;
-            border-radius: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
             font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
         }
         
         .stock-alto {
-            color: var(--success-green);
+            color: #00d4a1;
+            font-weight: 700;
         }
         
         .stock-medio {
-            color: #fd7e14;
+            color: #ff9f43;
+            font-weight: 700;
         }
         
         .stock-bajo {
-            color: var(--danger-red);
+            color: #ee5a6f;
+            font-weight: 700;
+            animation: pulse 2s infinite;
         }
         
+        /* 🔘 Botones de acción */
         .actions-group {
             display: flex;
             gap: 0.5rem;
-            justify-content: center;
         }
         
         .btn-edit {
-            background: var(--primary-blue);
+            background: var(--success-gradient) !important;
             border: none;
-            color: white;
+            color: white !important;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
         }
         
         .btn-edit:hover {
-            background: #0b5ed7;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.4);
         }
         
         .btn-delete {
-            background: var(--danger-red);
+            background: var(--danger-gradient) !important;
             border: none;
-            color: white;
+            color: white !important;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
         }
         
         .btn-delete:hover {
-            background: #bb2d3b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(247, 112, 154, 0.4);
         }
         
         .btn-stock {
-            background: #6c757d;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%) !important;
             border: none;
-            color: white;
+            color: #333 !important;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
         }
         
         .btn-stock:hover {
-            background: #5c636a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(168, 237, 234, 0.4);
         }
         
-        /* Responsive */
+        /* 🎨 Alertas modernas */
+        .alert {
+            border: none;
+            border-radius: 16px;
+            padding: 20px 24px;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            animation: slideInFromTop 0.5s ease;
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, rgba(250, 112, 154, 0.2), rgba(254, 225, 64, 0.2));
+            color: #dc3545;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.2), rgba(0, 242, 254, 0.2));
+            color: #198754;
+            border-left: 4px solid #198754;
+        }
+        
+        .alert-warning {
+            background: linear-gradient(135deg, rgba(255, 236, 210, 0.5), rgba(252, 182, 159, 0.5));
+            color: #ff9f43;
+            border-left: 4px solid #ff9f43;
+        }
+        
+        .alert-info {
+            background: linear-gradient(135deg, rgba(168, 237, 234, 0.3), rgba(254, 214, 227, 0.3));
+            color: #0dcaf0;
+            border-left: 4px solid #0dcaf0;
+        }
+        
+        /* 🖼️ Modal de imagen */
+        #imageModal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        #imageModal img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            color: white;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10000;
+        }
+        
+        .modal-close:hover {
+            color: #ff6b6b;
+            transform: rotate(90deg);
+        }
+        
+        /* 📱 Responsive */
         @media (max-width: 768px) {
             .header-bar {
                 flex-direction: column;
-                gap: 1rem;
+                gap: 1.5rem;
+                padding: 20px;
             }
+            
             .header-bar h1 {
                 font-size: 1.5rem;
                 text-align: center;
             }
+            
             .nav-buttons {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
                 gap: 0.75rem;
                 width: 100%;
             }
+            
             .nav-buttons .btn {
                 padding: 12px 15px;
-                font-size: 0.9rem;
-                white-space: nowrap;
+                font-size: 0.85rem;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 gap: 0.5rem;
+            }
+            
+            .modal-close {
+                top: 15px;
+                right: 20px;
+                font-size: 35px;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="container mt-5">
+<div class="container mt-4">
  
     <div class="header-bar">
-        <h1>ADMINISTRAR PRODUCTOS</h1>
+        <h1><i class="bi bi-gear-fill"></i> PANEL DE ADMINISTRACIÓN</h1>
         <div class="nav-buttons">
             <a th:href="@{/admin/nuevo}" class="btn btn-success">
                 <i class="bi bi-plus-circle"></i> Nuevo Producto
@@ -234,35 +507,53 @@
             <a th:href="@{/ventas}" class="btn btn-primary">
                 <i class="bi bi-receipt"></i> Ventas
             </a>
+            <a th:href="@{/admin/dashboard}" class="btn btn-light">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <form th:action="@{/logout}" method="post" class="d-inline">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" class="btn btn-dark">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar Sesion
+                </button>
+            </form>
             <a th:href="@{/}" class="btn btn-danger">
-                <i class="bi bi-house-fill"></i> Catálogo
+                <i class="bi bi-house-fill"></i> Ir a Tienda
             </a>
         </div>
     </div>
 
    
-    <div th:if="${param.error} == 'constraint'" class="alert alert-danger mt-3" role="alert">
-        No se puede eliminar este producto porque está asociado a ventas registradas.
+    <div th:if="${param.error} == 'constraint'" class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <strong>¡Error!</strong> No se puede eliminar este producto porque está asociado a ventas registradas.
     </div>
-    <div th:if="${param.error} == 'unknown'" class="alert alert-warning mt-3" role="alert">
-        Ocurrió un error al intentar eliminar el producto. Intente nuevamente.
+    <div th:if="${param.error} == 'unknown'" class="alert alert-warning" role="alert">
+        <i class="bi bi-exclamation-circle-fill"></i>
+        <strong>¡Atención!</strong> Ocurrió un error al intentar eliminar el producto. Intente nuevamente.
     </div>
-    <div th:if="${param.success} == 'eliminado'" class="alert alert-success mt-3" role="alert">
-        Producto eliminado correctamente.
+    <div th:if="${param.success} == 'eliminado'" class="alert alert-success" role="alert">
+        <i class="bi bi-check-circle-fill"></i>
+        <strong>¡Éxito!</strong> Producto eliminado correctamente.
     </div>
 
     <div th:if="${#lists.isEmpty(productos)}" class="alert alert-info text-center mt-5" role="alert">
-        No hay productos registrados. <a th:href="@{/admin/nuevo}" class="alert-link">Crear el primero</a>.
+        <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+        <h4 class="mt-3">No hay productos registrados</h4>
+        <a th:href="@{/admin/nuevo}" class="btn btn-success mt-2">
+            <i class="bi bi-plus-circle"></i> Crear el primer producto
+        </a>
     </div>
 
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
         <div class="col" th:each="producto : ${productos}">
             <div class="card product-card h-100">
                
                 <div class="image-container" th:if="${producto.imagen != null}">
-                    <img th:src="@{'/uploads/' + ${producto.imagen}}" 
+                    <img th:src="@{'/uploads/productos/' + ${producto.imagen}}" 
                          class="product-image" 
                          th:alt="${producto.nombre}"
+                        loading="lazy"
+                        decoding="async"
                          onclick="openImageModal(this.src)">
                     <div class="image-overlay" onclick="openImageModal(this.previousElementSibling.src)">
                         <i class="bi bi-zoom-in"></i>
@@ -274,25 +565,27 @@
                 
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title" th:text="${producto.nombre}">Nombre del Producto</h5>
-                    <p class="card-subtitle mb-2 text-muted small">
-                        <i>ID: <span th:text="${producto.id}">1</span></i>
+                    <p class="card-subtitle mb-3">
+                        <i class="bi bi-tag-fill"></i> ID: <span th:text="${producto.id}">1</span>
                     </p>
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span class="price-badge">$<span th:text="${#numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'POINT')}">50.00</span></span>
+                        <div class="price-badge">
+                            <i class="bi bi-cash-coin"></i> S/<span th:text="${#numbers.formatDecimal(producto.precio, 1, 'POINT', 2, 'POINT')}">50.00</span>
+                        </div>
                         <span class="category-badge" th:text="${producto.categoria}">Categoría</span>
                     </div>
 
                     <p class="card-text mb-2">
-                        <strong>Talla:</strong> <span th:text="${producto.talla}">M</span> | 
-                        <strong>Color:</strong> <span th:text="${producto.color}">Negro</span>
+                        <strong><i class="bi bi-rulers"></i> Talla:</strong> <span th:text="${producto.talla}">M</span> | 
+                        <strong><i class="bi bi-palette-fill"></i> Color:</strong> <span th:text="${producto.color}">Negro</span>
                     </p>
                     <p class="card-text text-truncate mb-3" th:text="${producto.descripcion}">Descripción corta del producto...</p>
 
                     <div class="mt-auto">
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <div>
-                                <strong>Stock:</strong>
+                                <strong><i class="bi bi-box-seam"></i> Stock:</strong>
                                
                                 <span th:if="${producto.stockDisponible >= 20}" 
                                       class="stock-alto"
@@ -312,9 +605,9 @@
                             </div>
 
                             <form th:action="@{'/admin/stock/' + ${producto.id}}" method="post" class="d-flex gap-2">
-                                <input type="number" name="cantidadCambio" class="form-control form-control-sm" style="width: 65px;" value="1" min="-99" max="99" required>
-                                <button type="submit" class="btn btn-stock btn-sm">
-                                    <i class="bi bi-box-seam"></i>
+                                <input type="number" name="cantidadCambio" class="form-control form-control-sm" style="width: 70px;" value="1" min="-99" max="99" required>
+                                <button type="submit" class="btn btn-stock btn-sm" title="Actualizar stock">
+                                    <i class="bi bi-arrow-repeat"></i>
                                 </button>
                             </form>
                         </div>
@@ -333,12 +626,28 @@
             </div>
         </div>
     </div>
+
+    <nav th:if="${totalPages != null and totalPages > 1}" aria-label="Paginación de productos" class="mb-5">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${!hasPrevious} ? 'disabled'">
+                <a class="page-link" th:href="@{/admin(page=${currentPage - 1},size=${pageSize})}">Anterior</a>
+            </li>
+
+            <li class="page-item disabled">
+                <span class="page-link" th:text="${'Página ' + (currentPage + 1) + ' de ' + totalPages}">Página 1 de 1</span>
+            </li>
+
+            <li class="page-item" th:classappend="${!hasNext} ? 'disabled'">
+                <a class="page-link" th:href="@{/admin(page=${currentPage + 1},size=${pageSize})}">Siguiente</a>
+            </li>
+        </ul>
+    </nav>
 </div>
 
 
-<div id="imageModal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); align-items: center; justify-content: center;" onclick="closeImageModal()">
-    <span style="position: absolute; top: 20px; right: 40px; color: white; font-size: 40px; font-weight: bold; cursor: pointer;" onclick="closeImageModal()">&times;</span>
-    <img id="modalImage" style="max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,0,0,0.5);">
+<div id="imageModal" onclick="closeImageModal()">
+    <span class="modal-close" onclick="closeImageModal()">&times;</span>
+    <img id="modalImage">
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
@@ -353,14 +662,14 @@
         const modalImg = document.getElementById('modalImage');
         modal.style.display = 'flex';
         modalImg.src = imageSrc;
-        document.body.style.overflow = 'hidden'; // Bloquear scroll
+        document.body.style.overflow = 'hidden';
     }
 
  
     function closeImageModal() {
         const modal = document.getElementById('imageModal');
         modal.style.display = 'none';
-        document.body.style.overflow = 'auto'; 
+        document.body.style.overflow = 'auto';
     }
 
   

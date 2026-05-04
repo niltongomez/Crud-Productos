@@ -13,26 +13,46 @@
 
     <style>
         :root {
-            --primary-blue: #0d6efd;
-            --success-green: #198754;
-            --danger-red: #dc3545;
-            --light-bg: #f8f9fa;
-            --card-bg: #ffffff;
-            --text-dark: #212529;
-            --text-muted: #6c757d;
-            --border-color: #dee2e6;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --text-dark: #2d3748;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            background: var(--light-bg);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 119, 198, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .top-navbar {
-            background: #ffffff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-            border-bottom: 1px solid #e9ecef;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
             padding: 0.5rem 0;
             margin-bottom: 2rem;
             position: sticky;
@@ -137,21 +157,36 @@
         }
 
         .hero-section {
-            background: linear-gradient(135deg, var(--primary-blue), #1d4ed8);
-            color: white;
-            padding: 4rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            color: var(--text-dark);
+            padding: 3rem 2rem;
             text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            margin: 2rem 0;
+            position: relative;
+            z-index: 1;
         }
 
         .contact-section {
-            padding: 4rem 0;
+            padding: 3rem 0;
+            position: relative;
+            z-index: 1;
         }
 
         .contact-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 2rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            height: 100%;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
         }
 
         .contact-info {
@@ -166,34 +201,38 @@
 
         .contact-icon {
             font-size: 1.5rem;
-            color: var(--primary-blue);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-right: 1rem;
             width: 40px;
         }
 
         .form-control {
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
-            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s;
         }
 
         .form-control:focus {
-            border-color: var(--primary-blue);
-            box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
         }
 
         .btn-primary {
-            background: var(--primary-blue);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border: none;
             padding: 12px 30px;
-            border-radius: 8px;
             font-weight: 600;
-            transition: all 0.2s ease;
+            border-radius: 10px;
+            transition: all 0.3s;
         }
 
         .btn-primary:hover {
-            background: #1d4ed8;
             transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
         }
     </style>
 </head>
@@ -213,25 +252,11 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/tienda">INICIO</a>
                 </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="mujerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        MUJER
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="mujerDropdown">
-                        <li><a class="dropdown-item" href="/tienda?categoria=Mujer - Ropa de Dormir">Ropa de Dormir</a></li>
-                        <li><a class="dropdown-item" href="/tienda?categoria=Mujer - Básicos">Básicos</a></li>
-                        <li><a class="dropdown-item" href="/tienda?categoria=Mujer - Colecciones">Colecciones</a></li>
-                    </ul>
+                <li class="nav-item">
+                    <a class="nav-link" href="/tienda?categoria=Mujer">MUJERES</a>
                 </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="hombreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        HOMBRE
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="hombreDropdown">
-                        <li><a class="dropdown-item" href="/tienda?categoria=Hombre - Ropa de Dormir">Ropa de Dormir</a></li>
-                        <li><a class="dropdown-item" href="/tienda?categoria=Hombre - Básicos">Básicos</a></li>
-                        <li><a class="dropdown-item" href="/tienda?categoria=Hombre - Colecciones">Colecciones</a></li>
-                    </ul>
+                <li class="nav-item">
+                    <a class="nav-link" href="/tienda?categoria=Hombre">VARONES</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/tienda?ofert=true">OFERTAS</a>

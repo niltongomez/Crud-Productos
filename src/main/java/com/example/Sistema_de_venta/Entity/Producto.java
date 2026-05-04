@@ -28,6 +28,9 @@ public class Producto {
     private int stockDisponible;
     private String imagen;
     private double descuento;
+
+    @Column(name = "activo", nullable = false)
+    private Boolean activo = true;
     
     @CreationTimestamp
     @Column(name = "fecha_creacion", nullable = true, updatable = false)
